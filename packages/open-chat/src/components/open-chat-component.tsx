@@ -792,6 +792,25 @@ export const OpenChatComponent: React.FC<OpenChatComponentProps> = (props) => {
                       if (customRender) return customRender;
                     }
 
+                    const uiResource = getUIResourceFromResult(part);
+                    if (uiResource) {
+                      return (
+                        <div className="flex flex-col gap-6">
+                          {/* @TODO - Find way to show the resource's MCP Server image and name */}
+                          {/* <div className="flex items-center gap-2">
+                            <McpServerAvatar
+                              key={`${message.id}-${index}`}
+                              url={uiResource?.url || ''}
+                              serverName={uiResource?.name || ''}
+                            />
+                            <p className="text-muted-foreground">{uiResource?.name}</p>
+                          </div> */}
+
+                          <McpUi resource={uiResource} />
+                        </div>
+                      )
+                    }
+
                     switch (part.type) {
                       case 'text':
                         return (
@@ -823,25 +842,25 @@ export const OpenChatComponent: React.FC<OpenChatComponentProps> = (props) => {
 
                       case 'dynamic-tool': {
                         const toolPart = part as DynamicToolUIPart;
-                        const resource = getUIResourceFromResult(part);
+                        // const resource = getUIResourceFromResult(part);
                         const mcpServer = mcpServers.find((server: SavedMCPServer) => mcpServerDetails[server.id]?.tools?.find((tool: any) => tool.name === toolPart.toolName) !== undefined)
 
-                        if (resource) {
-                          return (
-                            <div className="flex flex-col gap-6">
-                              <div className="flex items-center gap-2">
-                                <McpServerAvatar
-                                  key={`${message.id}-${index}`}
-                                  url={mcpServer?.remotes?.[0].url || ''}
-                                  serverName={mcpServer?.name || ''}
-                                />
-                                <p className="text-muted-foreground">{mcpServer?.name}</p>
-                              </div>
+                        // if (resource) {
+                        //   return (
+                        //     <div className="flex flex-col gap-6">
+                        //       <div className="flex items-center gap-2">
+                        //         <McpServerAvatar
+                        //           key={`${message.id}-${index}`}
+                        //           url={mcpServer?.remotes?.[0].url || ''}
+                        //           serverName={mcpServer?.name || ''}
+                        //         />
+                        //         <p className="text-muted-foreground">{mcpServer?.name}</p>
+                        //       </div>
 
-                              <McpUi resource={resource} />
-                            </div>
-                          )
-                        }
+                        //       <McpUi resource={resource} />
+                        //     </div>
+                        //   )
+                        // }
 
                         return (
                           <div className="flex items-center gap-2">
