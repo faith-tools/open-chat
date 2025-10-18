@@ -15,12 +15,13 @@
     "@hono/zod-validator": "^0.7.3",
     "@modelcontextprotocol/sdk": "^1.18.2",
     "@openrouter/ai-sdk-provider": "^1.2.0",
-    "ai": "^5.0.48",
+    "agents": "^0.2.14",
+    "ai": "5.0.68",
     "arktype": "^2.1.22",
     "dotenv": "^17.2.1",
     "hono": "^4.8.2",
     "mcp-registry-spec-sdk": "^0.2.0",
-    "zod": "^4.1.11"
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@types/node": "^24.7.2",
